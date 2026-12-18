@@ -30,8 +30,12 @@ export function ForgotPasswordForm() {
     setServerError(null);
     try {
       const result = await requestPasswordResetAction(values);
+      if (!result.ok) {
+        setServerError(result.error);
+        return;
+      }
       setSent(true);
-      if (result.ok && result.resetUrl) setDevResetUrl(result.resetUrl);
+      if (result.resetUrl) setDevResetUrl(result.resetUrl);
     } catch {
       setServerError("Something went wrong. Please try again.");
     } finally {

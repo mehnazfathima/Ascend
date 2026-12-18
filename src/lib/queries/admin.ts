@@ -145,9 +145,13 @@ export async function getAdminOverview() {
 }
 
 export async function getAdminUsers(query?: string) {
+  // SQLite ignores upper/lower case by itself; Postgres has to be told to.
+  const isPostgres = process.env.DATABASE_URL?.startsWith("postgres");
+  const matches = { contains: query, ...(isPostgres ? { mode: "insensitive" as const } : {}) };
+
   return prisma.user.findMany({
     where: query
-      ? { OR: [{ name: { contains: query } }, { email: { contains: query } }] }
+      ? { OR: [{ name: matches }, { email: matches }] }
       : undefined,
     orderBy: { createdAt: "desc" },
     include: {

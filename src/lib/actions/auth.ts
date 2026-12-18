@@ -65,15 +65,19 @@ export async function loginAction(input: unknown): Promise<ActionResult> {
   }
 }
 
-// Dev-mode reset flow: without a transactional email provider configured,
-// the reset link is returned directly so the flow is fully testable locally.
-// Swap this for a real email send (e.g. Resend) before shipping.
+// There is no email provider yet, so on your computer the reset link is shown
+// on screen. Online that would let anyone take over any account, so resets stay
+// off there until the link can be emailed (e.g. with Resend).
 export async function requestPasswordResetAction(
   input: unknown
 ): Promise<ActionResult & { resetUrl?: string }> {
   const parsed = forgotPasswordSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
+  }
+
+  if (process.env.NODE_ENV === "production") {
+    return { ok: false, error: "Password reset by email isn't available yet." };
   }
 
   const user = await prisma.user.findUnique({ where: { email: parsed.data.email } });

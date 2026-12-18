@@ -74,12 +74,23 @@ src/lib/
   actions/, queries/          server actions + data-fetching per feature
 ```
 
+## Hosting (Vercel + Neon Postgres)
+
+Your computer keeps using SQLite. Vercel runs `scripts/vercel-build.mjs`, which
+makes a Postgres copy of `prisma/schema.prisma`, builds the app, applies
+`prisma/migrations` and loads the course content. Accounts and progress are kept,
+but seeded lessons edited in the online `/admin` are replaced by the files on
+the next deploy.
+
+Vercel needs `DATABASE_URL` and `DATABASE_URL_UNPOOLED` (both added by the Neon
+integration) and `AUTH_SECRET`.
+
+After changing `prisma/schema.prisma`, add a migration in `prisma/migrations`
+as well as running `npm run db:push` locally.
+
 ## Known local-dev tradeoffs
 
-- **SQLite, not Postgres.** Chosen for zero-setup local dev. Swap
-  `datasource.provider`/`url` in `prisma/schema.prisma` and `DATABASE_URL`
-  to move to Postgres before deploying — no application code depends on
-  SQLite-specific behavior.
-- **Password reset has no email provider wired up.** In dev, the reset link
-  is shown directly on the "check your email" screen instead of being
-  emailed. Wire a real provider (e.g. Resend) before shipping.
+- **SQLite on your computer, Postgres online.** Chosen for zero-setup local dev.
+- **Password reset has no email provider wired up.** On your computer the reset
+  link is shown on screen. Online, resets are switched off until a real provider
+  (e.g. Resend) is added.
