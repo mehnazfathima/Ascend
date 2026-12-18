@@ -1,18 +1,29 @@
 import { KnowledgeMapVisual } from "@/components/marketing/knowledge-map-visual";
 
+// Keep in step with the module titles in prisma/curriculum.ts.
 const levels = [
-  { index: 0, title: "AI Foundations", theme: "var(--chart-1)" },
-  { index: 1, title: "Python for AI", theme: "var(--chart-2)" },
-  { index: 2, title: "Math for AI", theme: "var(--chart-3)" },
-  { index: 3, title: "Machine Learning", theme: "var(--chart-4)" },
-  { index: 4, title: "Deep Learning", theme: "var(--chart-5)" },
-  { index: 5, title: "Computer Vision", theme: "var(--chart-1)" },
-  { index: 6, title: "NLP", theme: "var(--chart-2)" },
-  { index: 7, title: "Generative AI", theme: "var(--chart-3)" },
-  { index: 8, title: "Production AI", theme: "var(--chart-4)" },
-  { index: 9, title: "Responsible AI", theme: "var(--chart-5)" },
-  { index: 10, title: "AI in the Real World", theme: "var(--chart-1)" },
-];
+  "Orientation",
+  "Computer Fundamentals",
+  "Python Programming",
+  "Git & GitHub",
+  "Databases & SQL",
+  "Mathematics for AI",
+  "Data Analysis",
+  "Machine Learning",
+  "Deep Learning",
+  "Computer Vision",
+  "Natural Language Processing",
+  "Generative AI & LLMs",
+  "AI Agents",
+  "Web Development for AI",
+  "Backend Development",
+  "Deployment & MLOps",
+  "AI Tools & Productivity",
+  "Capstone Projects",
+  "Career Development",
+  "Interview Preparation",
+  "Beyond AI Engineer",
+].map((title, index) => ({ index, title, theme: `var(--chart-${(index % 5) + 1})` }));
 
 export function KnowledgeMapPreview() {
   return (

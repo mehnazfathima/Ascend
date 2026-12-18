@@ -23,7 +23,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </Link>
         <SidebarNav isAdmin={isAdmin} />
       </aside>
-      <div className="flex min-h-screen flex-1 flex-col">
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         <AppTopbar
           name={session.user.name ?? "You"}
           email={session.user.email ?? ""}

@@ -1,12 +1,14 @@
 import { PrismaClient } from "../src/generated/prisma";
+import { modules } from "./curriculum";
+import { courseProjects } from "./course-projects";
 
 const prisma = new PrismaClient();
 
-type Project = {
+export type Project = {
   slug: string;
   title: string;
   description: string;
-  domain: "tabular" | "computer-vision" | "nlp" | "genai";
+  domain: "programming" | "web" | "tabular" | "computer-vision" | "nlp" | "genai";
   difficulty: "BEGINNER" | "INTERMEDIATE" | "ADVANCED" | "PORTFOLIO";
   skillsPracticed: string[];
   techStack: string[];
@@ -18,6 +20,7 @@ type Project = {
 };
 
 const projects: Project[] = [
+  ...courseProjects,
   {
     slug: "house-price-predictor",
     title: "House Price Predictor",
@@ -284,6 +287,19 @@ async function main() {
   const conceptBySlug = new Map((await prisma.concept.findMany()).map((c) => [c.slug, c]));
   const careerBySlug = new Map((await prisma.careerPath.findMany()).map((c) => [c.slug, c]));
 
+  // Fail loudly on a typo instead of leaving a dead link in the course.
+  const known = new Set(projects.map((p) => p.slug));
+  const problems = [
+    ...modules.flatMap((m) => m.sections.flatMap((s) => s.entries)).flatMap((e) =>
+      typeof e !== "string" && e.type === "project" && e.projectSlug && !known.has(e.projectSlug)
+        ? [`outline links to missing project "${e.projectSlug}"`]
+        : []
+    ),
+    ...projects.flatMap((p) => p.conceptSlugs.filter((s) => !conceptBySlug.has(s)).map((s) => `${p.slug}: no lesson "${s}"`)),
+    ...projects.filter((p) => p.careerSlug && !careerBySlug.has(p.careerSlug)).map((p) => `${p.slug}: no career "${p.careerSlug}"`),
+  ];
+  if (problems.length) throw new Error(problems.join("\n"));
+
   for (const p of projects) {
     const career = p.careerSlug ? careerBySlug.get(p.careerSlug) : undefined;
     const payload = {
@@ -307,8 +323,7 @@ async function main() {
 
     await prisma.projectConcept.deleteMany({ where: { projectId: record.id } });
     for (const slug of p.conceptSlugs) {
-      const concept = conceptBySlug.get(slug);
-      if (!concept) continue;
+      const concept = conceptBySlug.get(slug)!;
       await prisma.projectConcept.create({ data: { projectId: record.id, conceptId: concept.id } });
     }
   }

@@ -56,7 +56,7 @@ export function ProjectForm({
       </Field>
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label="Domain">
-          <Input value={form.domain} onChange={(e) => set("domain", e.target.value)} placeholder="tabular / computer-vision / nlp / genai" />
+          <Input value={form.domain} onChange={(e) => set("domain", e.target.value)} placeholder="programming / web / tabular / computer-vision / nlp / genai" />
         </Field>
         <Field label="Difficulty">
           <Select value={form.difficulty} onValueChange={(v) => set("difficulty", v as string)}>

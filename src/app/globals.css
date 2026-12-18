@@ -112,6 +112,30 @@
   }
 }
 
+/* Lesson text. Show code exactly as it must be typed: no joined-up symbols
+   (== or != drawn as one sign) and no decorative backticks. */
+code, pre, kbd {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+/* Wide tables scroll inside themselves on phones. */
+@media (max-width: 40rem) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+  .prose :is(th, td) code {
+    overflow-wrap: normal;
+  }
+}
+
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);

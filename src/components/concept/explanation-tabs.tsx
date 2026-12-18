@@ -24,13 +24,15 @@ export function ExplanationTabs({
 
   return (
     <Tabs defaultValue={available[0]} className="w-full">
-      <TabsList>
-        {available.map((depth) => (
-          <TabsTrigger key={depth} value={depth}>
-            {depthMeta[depth]}
-          </TabsTrigger>
-        ))}
-      </TabsList>
+      {available.length > 1 && (
+        <TabsList>
+          {available.map((depth) => (
+            <TabsTrigger key={depth} value={depth}>
+              {depthMeta[depth]}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      )}
       {available.map((depth) => (
         <TabsContent key={depth} value={depth} className="mt-5">
           <div className="prose prose-neutral max-w-none text-[0.95rem] leading-relaxed dark:prose-invert prose-headings:font-heading prose-p:text-foreground/90 prose-li:text-foreground/90">

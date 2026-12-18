@@ -1,4 +1,7 @@
 import { PrismaClient } from "../src/generated/prisma";
+import { modules, plannedSlug, THEMES } from "./curriculum";
+import { orientationLessons } from "./lessons-orientation";
+import { addExtraQuestions, fileLessons } from "./lesson-files";
 
 const prisma = new PrismaClient();
 
@@ -13,13 +16,11 @@ type Section = {
   data?: Record<string, unknown>;
   order: number;
 };
-type ConceptSeed = {
+export type ConceptSeed = {
   slug: string;
   title: string;
   cardLabel: string;
   oneLiner: string;
-  levelIndex: number;
-  order: number;
   estimatedMinutes: number;
   realWorldExamples: string[];
   tags: string[];
@@ -28,28 +29,16 @@ type ConceptSeed = {
   prerequisites?: string[];
 };
 
-const levels = [
-  { index: 0, slug: "ai-foundations", title: "AI Foundations", colorTheme: "ember", description: "The mental model everything else in AI builds on — what a model actually is, and how it learns." },
-  { index: 1, slug: "python-for-ai", title: "Python for AI", colorTheme: "forest", description: "Just enough Python to read, write, and reason about the code AI actually runs on." },
-  { index: 2, slug: "math-for-ai", title: "Math for AI", colorTheme: "gold", description: "The intuition behind vectors, probability, and optimization — building toward how models learn." },
-  { index: 3, slug: "machine-learning", title: "Machine Learning", colorTheme: "slate", description: "The core algorithms behind most real-world AI systems, and how to tell if they're actually working." },
-  { index: 4, slug: "deep-learning", title: "Deep Learning", colorTheme: "clay", description: "How neural networks are built and trained, and what makes them different from classical ML." },
-  { index: 5, slug: "computer-vision", title: "Computer Vision", colorTheme: "ember", description: "Teaching machines to make sense of images and video." },
-  { index: 6, slug: "nlp", title: "NLP", colorTheme: "forest", description: "Teaching machines to make sense of language." },
-  { index: 7, slug: "generative-ai", title: "Generative AI", colorTheme: "gold", description: "LLMs, retrieval, and agents — building with the models everyone's talking about." },
-  { index: 8, slug: "production-ai", title: "Production AI", colorTheme: "slate", description: "Shipping models as real, reliable systems." },
-  { index: 9, slug: "responsible-ai", title: "Responsible AI", colorTheme: "clay", description: "Bias, safety, and the judgment calls that come with deploying AI." },
-  { index: 10, slug: "ai-real-world", title: "AI in the Real World", colorTheme: "ember", description: "Where all of this actually gets used, industry by industry." },
-];
-
-const concepts: ConceptSeed[] = [
+const concepts: ConceptSeed[] = addExtraQuestions([
+  ...orientationLessons,
+  ...fileLessons,
   // ---------------- LEVEL 0: AI FOUNDATIONS ----------------
   {
     slug: "what-is-ai",
     title: "What is Artificial Intelligence?",
     cardLabel: "What is AI?",
     oneLiner: "Getting a machine to do things that normally need human judgment.",
-    levelIndex: 0, order: 0, estimatedMinutes: 10,
+    estimatedMinutes: 10,
     realWorldExamples: ["Voice assistants understanding spoken requests", "Netflix predicting what you'll want to watch next", "Spam filters deciding what belongs in your inbox"],
     tags: ["fundamentals"],
     explanations: [
@@ -63,7 +52,7 @@ const concepts: ConceptSeed[] = [
     title: "AI vs. Machine Learning vs. Deep Learning",
     cardLabel: "AI vs ML vs DL",
     oneLiner: "Three nested circles, not three different things.",
-    levelIndex: 0, order: 1, estimatedMinutes: 10,
+    estimatedMinutes: 10,
     realWorldExamples: ["A chess engine using search (AI, not ML)", "A credit-scoring model trained on past loans (ML)", "A self-driving car's vision system (deep learning)"],
     tags: ["fundamentals"],
     explanations: [
@@ -77,7 +66,7 @@ const concepts: ConceptSeed[] = [
     title: "Data, Features & Targets",
     cardLabel: "Data & Features",
     oneLiner: "The raw material every model learns from, and the vocabulary for talking about it.",
-    levelIndex: 0, order: 2, estimatedMinutes: 12,
+    estimatedMinutes: 12,
     realWorldExamples: ["Predicting a house's price from its size, location, and age", "Flagging a transaction as fraud from spending patterns", "Recommending a song from a user's listening history"],
     tags: ["fundamentals", "data"],
     explanations: [
@@ -94,7 +83,7 @@ const concepts: ConceptSeed[] = [
     title: "Models, Training & Inference",
     cardLabel: "Training",
     oneLiner: "A model is a function with knobs; training is how those knobs get turned.",
-    levelIndex: 0, order: 3, estimatedMinutes: 12,
+    estimatedMinutes: 12,
     realWorldExamples: ["A trained spam classifier scoring a new incoming email", "A recommendation model updated nightly on the latest clicks", "A fraud model's threshold (hyperparameter) tuned to balance false alarms"],
     tags: ["fundamentals"],
     explanations: [
@@ -108,7 +97,7 @@ const concepts: ConceptSeed[] = [
     title: "Train, Test & Validation Data",
     cardLabel: "Train/Test Split",
     oneLiner: "Why you never grade a model's homework with the answer key it studied from.",
-    levelIndex: 0, order: 4, estimatedMinutes: 12,
+    estimatedMinutes: 12,
     realWorldExamples: ["Holding out last month's sales to fairly test a forecasting model", "Using a validation set to pick the best tree depth before final testing", "A Kaggle competition's hidden test set that no one can see during training"],
     tags: ["fundamentals", "evaluation"],
     explanations: [
@@ -124,7 +113,7 @@ const concepts: ConceptSeed[] = [
     title: "Variables, Types & Control Flow",
     cardLabel: "Python Basics",
     oneLiner: "The building blocks every Python script — including every ML script — is made of.",
-    levelIndex: 1, order: 0, estimatedMinutes: 20,
+    estimatedMinutes: 20,
     realWorldExamples: ["A loop that preprocesses 10,000 image files", "A conditional that filters out invalid rows in a dataset", "A function that computes a model's accuracy"],
     tags: ["python"],
     explanations: [
@@ -141,7 +130,7 @@ const concepts: ConceptSeed[] = [
     title: "Lists, Dicts, Sets & Tuples",
     cardLabel: "Lists & Dicts",
     oneLiner: "The containers that hold every dataset you'll ever touch in Python.",
-    levelIndex: 1, order: 1, estimatedMinutes: 18,
+    estimatedMinutes: 18,
     realWorldExamples: ["A dictionary mapping each word to how often it appears", "A list of feature vectors fed into a model batch by batch", "A set used to quickly check for duplicate user IDs"],
     tags: ["python"],
     explanations: [
@@ -158,7 +147,7 @@ const concepts: ConceptSeed[] = [
     title: "NumPy & Pandas",
     cardLabel: "NumPy & Pandas",
     oneLiner: "Fast arrays for math, and spreadsheet-like tables for real datasets.",
-    levelIndex: 1, order: 2, estimatedMinutes: 20,
+    estimatedMinutes: 20,
     realWorldExamples: ["Computing a whole column of predictions in one vectorized operation", "Loading a CSV of sales data and grouping it by region", "Normalizing an image's pixel values before feeding it to a model"],
     tags: ["python", "data"],
     explanations: [
@@ -178,7 +167,7 @@ const concepts: ConceptSeed[] = [
     title: "Vectors & Matrices",
     cardLabel: "Vectors",
     oneLiner: "The language every model's data and parameters are actually written in.",
-    levelIndex: 2, order: 0, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["A word represented as a 300-number vector capturing its meaning", "An image stored as a matrix of pixel values", "A neural network layer's weights stored as a matrix"],
     tags: ["math"],
     explanations: [
@@ -192,7 +181,7 @@ const concepts: ConceptSeed[] = [
     title: "Probability & Distributions",
     cardLabel: "Probability",
     oneLiner: "How models express and reason about uncertainty.",
-    levelIndex: 2, order: 1, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["A spam filter outputting '92% likely spam' instead of a flat yes/no", "A weather model's forecast distribution over tomorrow's temperature", "A language model's probability distribution over the next word"],
     tags: ["math"],
     explanations: [
@@ -206,7 +195,7 @@ const concepts: ConceptSeed[] = [
     title: "Mean, Variance & Correlation",
     cardLabel: "Statistics",
     oneLiner: "The handful of numbers that summarize a dataset's shape.",
-    levelIndex: 2, order: 2, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["Reporting median income instead of mean to avoid distortion by outliers", "Standardizing features so no one column dominates a model just by having bigger numbers", "Spotting that two features are redundant because they're highly correlated"],
     tags: ["math", "statistics"],
     explanations: [
@@ -220,7 +209,7 @@ const concepts: ConceptSeed[] = [
     title: "Derivatives, Gradients & Optimization",
     cardLabel: "Gradients",
     oneLiner: "How a model figures out which direction to adjust itself to get better.",
-    levelIndex: 2, order: 3, estimatedMinutes: 18,
+    estimatedMinutes: 18,
     realWorldExamples: ["A model's weights nudged slightly after every batch of training data", "Tuning a thermostat's response curve to minimize overshoot", "Finding the fastest route by minimizing total travel time"],
     tags: ["math", "optimization"],
     explanations: [
@@ -239,7 +228,7 @@ const concepts: ConceptSeed[] = [
     title: "Linear Regression",
     cardLabel: "Linear Regression",
     oneLiner: "Fitting the straightest line through your data to predict a number.",
-    levelIndex: 3, order: 0, estimatedMinutes: 18,
+    estimatedMinutes: 18,
     realWorldExamples: ["Predicting house prices from square footage", "Forecasting monthly revenue from ad spend", "Estimating delivery time from distance and traffic"],
     tags: ["ml", "regression"],
     explanations: [
@@ -259,7 +248,7 @@ const concepts: ConceptSeed[] = [
     title: "Logistic Regression",
     cardLabel: "Logistic Regression",
     oneLiner: "Linear regression's cousin, built for yes/no questions.",
-    levelIndex: 3, order: 1, estimatedMinutes: 16,
+    estimatedMinutes: 16,
     realWorldExamples: ["Predicting whether a customer will churn", "Classifying an email as spam or not spam", "Estimating the probability a loan applicant defaults"],
     tags: ["ml", "classification"],
     explanations: [
@@ -278,7 +267,7 @@ const concepts: ConceptSeed[] = [
     title: "K-Nearest Neighbors",
     cardLabel: "KNN",
     oneLiner: "Predict by asking: what do the most similar examples look like?",
-    levelIndex: 3, order: 2, estimatedMinutes: 14,
+    estimatedMinutes: 14,
     realWorldExamples: ["Recommending products similar to ones a customer already bought", "Classifying a handwritten digit by comparing it to labeled examples", "Flagging a transaction as fraud because it resembles known fraud cases"],
     tags: ["ml", "classification"],
     explanations: [
@@ -296,7 +285,7 @@ const concepts: ConceptSeed[] = [
     title: "Decision Trees",
     cardLabel: "Decision Trees",
     oneLiner: "A model that predicts by asking a series of yes/no questions.",
-    levelIndex: 3, order: 3, estimatedMinutes: 16,
+    estimatedMinutes: 16,
     realWorldExamples: ["A loan approval model you can literally read and explain to a regulator", "Medical triage rules that branch on symptoms", "A customer segmentation tree splitting on purchase behavior"],
     tags: ["ml", "classification"],
     explanations: [
@@ -314,7 +303,7 @@ const concepts: ConceptSeed[] = [
     title: "Random Forest",
     cardLabel: "Random Forest",
     oneLiner: "Many imperfect decision trees, voting together, beat any one of them alone.",
-    levelIndex: 3, order: 4, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["A production fraud-detection model built on hundreds of trees", "Feature importance rankings used to explain what drives customer churn", "Kaggle-winning tabular models before gradient boosting became dominant"],
     tags: ["ml", "ensemble"],
     explanations: [
@@ -329,7 +318,7 @@ const concepts: ConceptSeed[] = [
     title: "K-Means Clustering",
     cardLabel: "K-Means",
     oneLiner: "Grouping data into K clusters with no labels required.",
-    levelIndex: 3, order: 5, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["Segmenting customers into groups for targeted marketing", "Compressing an image's colors down to a palette of K colors", "Grouping similar news articles with no predefined categories"],
     tags: ["ml", "unsupervised", "clustering"],
     explanations: [
@@ -348,7 +337,7 @@ const concepts: ConceptSeed[] = [
     title: "Dimensionality Reduction (PCA)",
     cardLabel: "PCA",
     oneLiner: "Compressing many features down to the few that actually carry the signal.",
-    levelIndex: 3, order: 6, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["Compressing a 1000-feature genomics dataset down to visualize in 2D", "Speeding up training by dropping redundant, correlated features", "Denoising sensor data by keeping only the dominant patterns"],
     tags: ["ml", "unsupervised"],
     explanations: [
@@ -363,7 +352,7 @@ const concepts: ConceptSeed[] = [
     title: "Bias, Variance & Overfitting",
     cardLabel: "Overfitting",
     oneLiner: "The core tension in every ML model: too simple, or too obsessed with the training data.",
-    levelIndex: 3, order: 7, estimatedMinutes: 16,
+    estimatedMinutes: 16,
     realWorldExamples: ["A model that memorized training images but fails on new ones", "Adding regularization to stop a model from chasing noise", "Choosing a simpler model on purpose because the complex one didn't generalize"],
     tags: ["ml", "evaluation"],
     explanations: [
@@ -381,7 +370,7 @@ const concepts: ConceptSeed[] = [
     title: "Model Evaluation Metrics",
     cardLabel: "Evaluation Metrics",
     oneLiner: "How to know if a model is actually good, not just confident.",
-    levelIndex: 3, order: 8, estimatedMinutes: 18,
+    estimatedMinutes: 18,
     realWorldExamples: ["Choosing F1 score over accuracy for a rare-disease detector", "Reporting RMSE to communicate a price model's typical error in dollars", "Using a confusion matrix to see exactly which classes a model confuses"],
     tags: ["ml", "evaluation"],
     explanations: [
@@ -400,7 +389,7 @@ const concepts: ConceptSeed[] = [
     title: "Neural Networks",
     cardLabel: "Neural Networks",
     oneLiner: "Layers of simple units that combine to learn very complex patterns.",
-    levelIndex: 4, order: 0, estimatedMinutes: 20,
+    estimatedMinutes: 20,
     realWorldExamples: ["Recognizing handwritten digits on a check", "Powering the recommendation engine behind a streaming app", "The foundation underneath every modern image and language model"],
     tags: ["deep-learning"],
     explanations: [
@@ -419,7 +408,7 @@ const concepts: ConceptSeed[] = [
     title: "Activation Functions",
     cardLabel: "Activations",
     oneLiner: "The small non-linear twist that's the entire reason depth helps.",
-    levelIndex: 4, order: 1, estimatedMinutes: 14,
+    estimatedMinutes: 14,
     realWorldExamples: ["ReLU used in nearly every hidden layer of modern vision models", "Softmax turning a language model's raw scores into next-word probabilities", "Sigmoid squashing a binary classifier's output into a 0–1 probability"],
     tags: ["deep-learning"],
     explanations: [
@@ -437,7 +426,7 @@ const concepts: ConceptSeed[] = [
     title: "Loss Functions",
     cardLabel: "Loss Functions",
     oneLiner: "The single number a model is trying to make as small as possible.",
-    levelIndex: 4, order: 2, estimatedMinutes: 14,
+    estimatedMinutes: 14,
     realWorldExamples: ["MSE guiding a house-price model toward smaller dollar errors", "Cross-entropy guiding a spam classifier toward confident, correct probabilities", "A custom loss that penalizes missed fraud far more than false alarms"],
     tags: ["deep-learning", "optimization"],
     explanations: [
@@ -452,7 +441,7 @@ const concepts: ConceptSeed[] = [
     title: "Backpropagation & Gradient Descent",
     cardLabel: "Backprop",
     oneLiner: "How a neural network figures out exactly which of its thousands of weights to blame.",
-    levelIndex: 4, order: 3, estimatedMinutes: 20,
+    estimatedMinutes: 20,
     realWorldExamples: ["Training a network on millions of images over many epochs", "Adam optimizer adaptively adjusting each weight's step size", "A loss curve steadily dropping as training progresses"],
     tags: ["deep-learning", "optimization"],
     explanations: [
@@ -470,7 +459,7 @@ const concepts: ConceptSeed[] = [
     title: "Convolutional Neural Networks",
     cardLabel: "CNNs",
     oneLiner: "Neural networks built to exploit the spatial structure in images.",
-    levelIndex: 4, order: 4, estimatedMinutes: 18,
+    estimatedMinutes: 18,
     realWorldExamples: ["Classifying medical scans for signs of disease", "Detecting defects on a manufacturing line from camera images", "The backbone behind most modern image recognition systems"],
     tags: ["deep-learning", "computer-vision"],
     explanations: [
@@ -485,7 +474,7 @@ const concepts: ConceptSeed[] = [
     title: "RNNs & LSTMs",
     cardLabel: "RNNs",
     oneLiner: "Neural networks built with a memory, for data that comes in a sequence.",
-    levelIndex: 4, order: 5, estimatedMinutes: 16,
+    estimatedMinutes: 16,
     realWorldExamples: ["Predicting the next word before transformers took over that job", "Forecasting a stock price from its recent history", "Recognizing speech, one audio frame at a time"],
     tags: ["deep-learning", "sequences"],
     explanations: [
@@ -500,7 +489,7 @@ const concepts: ConceptSeed[] = [
     title: "Transfer Learning & Fine-Tuning",
     cardLabel: "Transfer Learning",
     oneLiner: "Starting from a model that already learned a lot, instead of from scratch.",
-    levelIndex: 4, order: 6, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["Fine-tuning an ImageNet-trained model to classify a company's own product photos", "Adapting a pretrained language model to a specific customer-support domain", "A startup building a working image classifier from a few hundred images instead of millions"],
     tags: ["deep-learning"],
     explanations: [
@@ -517,7 +506,7 @@ const concepts: ConceptSeed[] = [
     title: "Images as Data",
     cardLabel: "Images as Data",
     oneLiner: "How a picture becomes a grid of numbers a model can actually process.",
-    levelIndex: 5, order: 0, estimatedMinutes: 14,
+    estimatedMinutes: 14,
     realWorldExamples: ["Resizing and normalizing photos before feeding them into a classifier", "Converting a color image to grayscale to simplify a detection task", "Augmenting a small training set by flipping and rotating images"],
     tags: ["computer-vision"],
     explanations: [
@@ -532,7 +521,7 @@ const concepts: ConceptSeed[] = [
     title: "Image Classification",
     cardLabel: "Classification",
     oneLiner: "Answering: what's the one main thing in this picture?",
-    levelIndex: 5, order: 1, estimatedMinutes: 14,
+    estimatedMinutes: 14,
     realWorldExamples: ["Sorting uploaded photos into categories automatically", "Identifying a plant species from a leaf photo", "Flagging inappropriate content on a social platform"],
     tags: ["computer-vision", "deep-learning"],
     explanations: [
@@ -550,7 +539,7 @@ const concepts: ConceptSeed[] = [
     title: "Object Detection",
     cardLabel: "Detection",
     oneLiner: "Finding every object in an image, and drawing a box around each one.",
-    levelIndex: 5, order: 2, estimatedMinutes: 16,
+    estimatedMinutes: 16,
     realWorldExamples: ["A self-driving car locating pedestrians, cars, and signs in real time", "Retail cameras counting how many items are on a shelf", "Security footage flagging every person that enters a frame"],
     tags: ["computer-vision", "deep-learning"],
     explanations: [
@@ -565,7 +554,7 @@ const concepts: ConceptSeed[] = [
     title: "Image Segmentation",
     cardLabel: "Segmentation",
     oneLiner: "Labeling every single pixel, not just drawing a box around an object.",
-    levelIndex: 5, order: 3, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["A medical model outlining a tumor's exact shape in a scan", "A self-driving car distinguishing drivable road from sidewalk, pixel by pixel", "Background removal in a video call app"],
     tags: ["computer-vision", "deep-learning"],
     explanations: [
@@ -580,7 +569,7 @@ const concepts: ConceptSeed[] = [
     title: "Data Augmentation",
     cardLabel: "Augmentation",
     oneLiner: "Making a small dataset behave like a bigger, more varied one.",
-    levelIndex: 5, order: 4, estimatedMinutes: 12,
+    estimatedMinutes: 12,
     realWorldExamples: ["Flipping and rotating training photos so a model isn't thrown off by orientation", "Randomly cropping images so a model doesn't rely on objects always being centered", "Adding synthetic noise to make a model robust to blurry real-world photos"],
     tags: ["computer-vision", "ml"],
     explanations: [
@@ -597,7 +586,7 @@ const concepts: ConceptSeed[] = [
     title: "Text as Data & Tokenization",
     cardLabel: "Tokenization",
     oneLiner: "How words become numbers a model can actually learn from.",
-    levelIndex: 6, order: 0, estimatedMinutes: 18,
+    estimatedMinutes: 18,
     realWorldExamples: ["A search engine matching queries to relevant documents via TF-IDF", "A spam filter's bag-of-words feature representation", "Tokenizing a sentence before feeding it into any language model"],
     tags: ["nlp"],
     explanations: [
@@ -615,7 +604,7 @@ const concepts: ConceptSeed[] = [
     title: "Word Embeddings",
     cardLabel: "Embeddings",
     oneLiner: "Turning words into numbers where similar meanings end up close together.",
-    levelIndex: 6, order: 1, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["A search engine matching 'inexpensive' to a query for 'cheap'", "Recommendation systems representing products as vectors to find similar ones", "The very first layer of nearly every modern language model"],
     tags: ["nlp", "deep-learning"],
     explanations: [
@@ -630,7 +619,7 @@ const concepts: ConceptSeed[] = [
     title: "Sentiment Analysis",
     cardLabel: "Sentiment",
     oneLiner: "Automatically telling whether text is positive, negative, or neutral.",
-    levelIndex: 6, order: 2, estimatedMinutes: 12,
+    estimatedMinutes: 12,
     realWorldExamples: ["Scoring thousands of product reviews to spot a dip in customer satisfaction", "Monitoring social media mentions of a brand in real time", "Flagging an angry customer support message for priority handling"],
     tags: ["nlp"],
     explanations: [
@@ -645,7 +634,7 @@ const concepts: ConceptSeed[] = [
     title: "Named Entity Recognition",
     cardLabel: "NER",
     oneLiner: "Picking out the people, places, and organizations mentioned in text.",
-    levelIndex: 6, order: 3, estimatedMinutes: 13,
+    estimatedMinutes: 13,
     realWorldExamples: ["Pulling company names and dollar amounts out of financial news automatically", "Extracting patient names and medications from clinical notes", "Auto-tagging people and locations mentioned in a news article"],
     tags: ["nlp"],
     explanations: [
@@ -660,7 +649,7 @@ const concepts: ConceptSeed[] = [
     title: "Transformers & Attention",
     cardLabel: "Attention",
     oneLiner: "The architecture behind essentially every modern language model.",
-    levelIndex: 6, order: 4, estimatedMinutes: 20,
+    estimatedMinutes: 20,
     realWorldExamples: ["The architecture underneath GPT, Claude, and virtually every modern LLM", "Machine translation that considers a whole sentence's context at once", "Long-document summarization that tracks relationships across paragraphs"],
     tags: ["nlp", "deep-learning"],
     explanations: [
@@ -677,7 +666,7 @@ const concepts: ConceptSeed[] = [
     title: "LLMs & Prompting",
     cardLabel: "LLMs",
     oneLiner: "Large language models, and how the words you give them shape what they do.",
-    levelIndex: 7, order: 0, estimatedMinutes: 18,
+    estimatedMinutes: 18,
     realWorldExamples: ["A coding assistant that explains and writes code from natural language", "A customer support bot answering questions in plain language", "Drafting and editing writing based on a short instruction"],
     tags: ["genai", "nlp"],
     explanations: [
@@ -692,7 +681,7 @@ const concepts: ConceptSeed[] = [
     title: "Retrieval-Augmented Generation (RAG)",
     cardLabel: "RAG",
     oneLiner: "Giving an LLM real, current documents to read before it answers.",
-    levelIndex: 7, order: 1, estimatedMinutes: 18,
+    estimatedMinutes: 18,
     realWorldExamples: ["A support chatbot answering from your company's actual, up-to-date docs", "A legal research assistant citing real case law it retrieved", "A internal search tool that answers questions instead of just listing links"],
     tags: ["genai"],
     explanations: [
@@ -707,7 +696,7 @@ const concepts: ConceptSeed[] = [
     title: "Embeddings & Vector Search",
     cardLabel: "Vector Search",
     oneLiner: "Finding the most relevant text by meaning, not by matching keywords.",
-    levelIndex: 7, order: 2, estimatedMinutes: 14,
+    estimatedMinutes: 14,
     realWorldExamples: ["Semantic search that finds 'how to cancel my plan' even when the doc says 'terminate subscription'", "The retrieval engine underneath every RAG system", "Finding visually or semantically similar products in an e-commerce catalog"],
     tags: ["genai", "nlp"],
     explanations: [
@@ -722,7 +711,7 @@ const concepts: ConceptSeed[] = [
     title: "AI Agents & Tool Calling",
     cardLabel: "AI Agents",
     oneLiner: "LLMs that don't just talk — they can take real actions and use live data.",
-    levelIndex: 7, order: 3, estimatedMinutes: 18,
+    estimatedMinutes: 18,
     realWorldExamples: ["An assistant that checks your calendar and books a meeting", "A coding agent that runs tests and iterates on a fix automatically", "A research agent that searches the web, reads results, and synthesizes an answer"],
     tags: ["genai"],
     explanations: [
@@ -737,7 +726,7 @@ const concepts: ConceptSeed[] = [
     title: "Fine-Tuning LLMs",
     cardLabel: "Fine-tuning",
     oneLiner: "Teaching a general-purpose LLM your specific style, task, or knowledge.",
-    levelIndex: 7, order: 4, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["Fine-tuning a model to always respond in a company's brand voice", "Training a model on a specific technical domain's terminology", "Instruction-tuning a base model so it reliably follows commands rather than just completing text"],
     tags: ["genai", "deep-learning"],
     explanations: [
@@ -752,7 +741,7 @@ const concepts: ConceptSeed[] = [
     title: "Diffusion Models & Image Generation",
     cardLabel: "Diffusion",
     oneLiner: "Generating images by learning to undo noise, one step at a time.",
-    levelIndex: 7, order: 5, estimatedMinutes: 16,
+    estimatedMinutes: 16,
     realWorldExamples: ["Generating an illustration from a text description", "AI-assisted photo editing that fills in or extends part of an image", "Generating product mockups or concept art from a prompt"],
     tags: ["genai", "computer-vision"],
     explanations: [
@@ -767,7 +756,7 @@ const concepts: ConceptSeed[] = [
     title: "Hallucinations & Limitations",
     cardLabel: "Hallucinations",
     oneLiner: "Why confident-sounding AI answers aren't always true — and what to do about it.",
-    levelIndex: 7, order: 6, estimatedMinutes: 14,
+    estimatedMinutes: 14,
     realWorldExamples: ["An LLM confidently citing a court case that doesn't exist", "A chatbot inventing a plausible-sounding but wrong product feature", "A coding assistant referencing a library function that was never real"],
     tags: ["genai"],
     explanations: [
@@ -784,7 +773,7 @@ const concepts: ConceptSeed[] = [
     title: "MLOps Basics",
     cardLabel: "MLOps",
     oneLiner: "Everything it takes to keep a model running reliably after it's trained.",
-    levelIndex: 8, order: 0, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["A model retraining pipeline that runs automatically every week on fresh data", "Version-controlling datasets and model artifacts, not just code", "A CI pipeline that runs evaluation checks before a new model is allowed to deploy"],
     tags: ["production"],
     explanations: [
@@ -799,7 +788,7 @@ const concepts: ConceptSeed[] = [
     title: "Model Deployment & APIs",
     cardLabel: "Deployment",
     oneLiner: "Turning a trained model file into something an app can actually call.",
-    levelIndex: 8, order: 1, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["A recommendation model served behind a REST API for a website to call", "A model packaged into a container and deployed to run on autoscaling infrastructure", "An on-device model running directly on a phone with no server round-trip"],
     tags: ["production"],
     explanations: [
@@ -814,7 +803,7 @@ const concepts: ConceptSeed[] = [
     title: "Model Monitoring & Drift",
     cardLabel: "Monitoring",
     oneLiner: "How to notice a model quietly getting worse before it causes real damage.",
-    levelIndex: 8, order: 2, estimatedMinutes: 14,
+    estimatedMinutes: 14,
     realWorldExamples: ["A fraud model's accuracy slowly dropping as fraud tactics evolve", "A demand-forecasting model missing badly after a sudden market shift", "Alerting when the distribution of incoming request data shifts from what the model was trained on"],
     tags: ["production"],
     explanations: [
@@ -829,7 +818,7 @@ const concepts: ConceptSeed[] = [
     title: "A/B Testing Models",
     cardLabel: "A/B Testing",
     oneLiner: "Proving a new model is actually better before betting the whole system on it.",
-    levelIndex: 8, order: 3, estimatedMinutes: 13,
+    estimatedMinutes: 13,
     realWorldExamples: ["Routing 5% of traffic to a new recommendation model and comparing click-through rate", "A shadow deployment that scores real traffic without affecting any actual decisions", "Rolling a new fraud model out gradually instead of switching everyone over at once"],
     tags: ["production", "evaluation"],
     explanations: [
@@ -844,7 +833,7 @@ const concepts: ConceptSeed[] = [
     title: "Latency & Cost at Scale",
     cardLabel: "Latency & Cost",
     oneLiner: "Why a model that works in a demo can still be too slow or too expensive to ship.",
-    levelIndex: 8, order: 4, estimatedMinutes: 14,
+    estimatedMinutes: 14,
     realWorldExamples: ["Quantizing a large model so it fits and runs fast on a phone", "Batching many requests together to use a GPU efficiently instead of one at a time", "Caching a common LLM response instead of regenerating it every time"],
     tags: ["production"],
     explanations: [
@@ -861,7 +850,7 @@ const concepts: ConceptSeed[] = [
     title: "Bias & Fairness",
     cardLabel: "Bias & Fairness",
     oneLiner: "How models can learn and amplify unfair patterns from the data they're trained on.",
-    levelIndex: 9, order: 0, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["A hiring model trained on historical resumes that learned to disadvantage certain groups", "A facial recognition system performing worse on underrepresented skin tones", "A loan approval model indirectly discriminating through a proxy variable like zip code"],
     tags: ["responsible-ai"],
     explanations: [
@@ -879,7 +868,7 @@ const concepts: ConceptSeed[] = [
     title: "AI Safety & Alignment",
     cardLabel: "AI Safety",
     oneLiner: "Making sure a powerful model actually does what we intend, not just what we literally asked.",
-    levelIndex: 9, order: 1, estimatedMinutes: 15,
+    estimatedMinutes: 15,
     realWorldExamples: ["An LLM refusing to help generate harmful content, even when cleverly prompted", "Red-teaming a model by deliberately trying to make it misbehave before release", "A recommendation algorithm optimized for engagement that unintentionally promotes harmful content"],
     tags: ["responsible-ai"],
     explanations: [
@@ -894,7 +883,7 @@ const concepts: ConceptSeed[] = [
     title: "Privacy & Data Protection",
     cardLabel: "Privacy",
     oneLiner: "Keeping the people whose data trains a model from being exposed by it.",
-    levelIndex: 9, order: 2, estimatedMinutes: 13,
+    estimatedMinutes: 13,
     realWorldExamples: ["A language model memorizing and reproducing a snippet of sensitive training data verbatim", "Anonymizing patient records before using them to train a healthcare model", "A company's data retention policy for AI training datasets, to comply with regulation"],
     tags: ["responsible-ai"],
     explanations: [
@@ -909,7 +898,7 @@ const concepts: ConceptSeed[] = [
     title: "Explainability & Interpretability",
     cardLabel: "Explainability",
     oneLiner: "Understanding why a model made the decision it made — not just what it decided.",
-    levelIndex: 9, order: 3, estimatedMinutes: 14,
+    estimatedMinutes: 14,
     realWorldExamples: ["Explaining to a rejected loan applicant which factors drove the decision", "A doctor wanting to see which symptoms a diagnosis model weighted most heavily", "Debugging why a model is making a surprising prediction on a specific case"],
     tags: ["responsible-ai"],
     explanations: [
@@ -924,7 +913,7 @@ const concepts: ConceptSeed[] = [
     title: "AI Regulation & Governance",
     cardLabel: "Regulation",
     oneLiner: "The emerging rules for who's accountable when an AI system causes harm.",
-    levelIndex: 9, order: 4, estimatedMinutes: 13,
+    estimatedMinutes: 13,
     realWorldExamples: ["The EU AI Act's risk-based rules for different categories of AI use", "A company's internal AI review process before shipping a new model feature", "Disclosure requirements for AI-generated content"],
     tags: ["responsible-ai"],
     explanations: [
@@ -940,7 +929,7 @@ const concepts: ConceptSeed[] = [
     title: "AI in Healthcare",
     cardLabel: "Healthcare",
     oneLiner: "Where AI is genuinely changing diagnosis, treatment, and care — and where it isn't (yet).",
-    levelIndex: 10, order: 0, estimatedMinutes: 13,
+    estimatedMinutes: 13,
     realWorldExamples: ["A CNN flagging suspicious regions in a mammogram for radiologist review", "A model predicting which ICU patients are at risk of deteriorating soon", "Drug discovery models predicting how promising a candidate molecule is"],
     tags: ["industry"],
     explanations: [
@@ -955,7 +944,7 @@ const concepts: ConceptSeed[] = [
     title: "AI in Finance",
     cardLabel: "Finance",
     oneLiner: "How AI actually gets used to price risk, catch fraud, and move markets.",
-    levelIndex: 10, order: 1, estimatedMinutes: 13,
+    estimatedMinutes: 13,
     realWorldExamples: ["A real-time model scoring every card transaction for fraud risk", "Credit scoring models estimating a loan applicant's default risk", "Algorithmic trading systems executing strategies faster than any human could"],
     tags: ["industry"],
     explanations: [
@@ -970,7 +959,7 @@ const concepts: ConceptSeed[] = [
     title: "AI in Retail & Marketing",
     cardLabel: "Retail",
     oneLiner: "The recommendation engines, demand forecasts, and personalization behind modern shopping.",
-    levelIndex: 10, order: 2, estimatedMinutes: 12,
+    estimatedMinutes: 12,
     realWorldExamples: ["A recommendation engine suggesting what to buy next", "A demand-forecasting model deciding how much inventory to stock", "Dynamic pricing that adjusts based on demand in real time"],
     tags: ["industry"],
     explanations: [
@@ -985,7 +974,7 @@ const concepts: ConceptSeed[] = [
     title: "Autonomous Vehicles",
     cardLabel: "Self-Driving Cars",
     oneLiner: "Stacking perception, prediction, and planning into a system that drives itself.",
-    levelIndex: 10, order: 3, estimatedMinutes: 14,
+    estimatedMinutes: 14,
     realWorldExamples: ["A vehicle's perception system identifying pedestrians, other cars, and lane markings in real time", "Predicting whether a pedestrian at a crosswalk is about to step into the road", "Planning a safe path around a double-parked car"],
     tags: ["industry", "computer-vision"],
     explanations: [
@@ -1000,7 +989,7 @@ const concepts: ConceptSeed[] = [
     title: "AI in Education",
     cardLabel: "Education",
     oneLiner: "Adaptive learning, tutoring, and automated feedback — including in tools like this one.",
-    levelIndex: 10, order: 4, estimatedMinutes: 12,
+    estimatedMinutes: 12,
     realWorldExamples: ["An adaptive platform adjusting question difficulty based on a student's answers", "An AI tutor answering follow-up questions in plain language", "Automated essay feedback highlighting structure and argument clarity"],
     tags: ["industry"],
     explanations: [
@@ -1015,7 +1004,7 @@ const concepts: ConceptSeed[] = [
     title: "Robotics & AI",
     cardLabel: "Robotics",
     oneLiner: "Where AI has to reason about, and act within, the physical world in real time.",
-    levelIndex: 10, order: 5, estimatedMinutes: 13,
+    estimatedMinutes: 13,
     realWorldExamples: ["A warehouse robot navigating around obstacles and other robots", "A robotic arm learning to grasp irregularly shaped objects", "A drone adjusting its flight path in real time based on visual input"],
     tags: ["industry"],
     explanations: [
@@ -1025,24 +1014,112 @@ const concepts: ConceptSeed[] = [
     ],
     prerequisites: ["cnn"],
   },
-];
+]);
+
+type Placement = { levelIndex: number; section: string; order: number };
+type Planned = Placement & { slug: string; title: string; kind: "LESSON" | "PROJECT"; projectSlug?: string };
+
+/** Works out where everything sits, and fails loudly if the outline and the lessons disagree. */
+function readOutline() {
+  const placements = new Map<string, Placement>();
+  const planned: Planned[] = [];
+  const seen = new Set<string>();
+
+  function claim(slug: string) {
+    if (seen.has(slug)) throw new Error(`"${slug}" appears twice in the outline`);
+    seen.add(slug);
+    return slug;
+  }
+
+  modules.forEach((mod, levelIndex) => {
+    let order = 0;
+    for (const { title: section, entries } of mod.sections) {
+      for (const entry of entries) {
+        const place = { levelIndex, section, order: order++ };
+        if (typeof entry === "string") {
+          planned.push({ ...place, slug: claim(plannedSlug(levelIndex, section, entry)), title: entry, kind: "LESSON" });
+        } else if (entry.type === "project") {
+          const slug = claim(plannedSlug(levelIndex, section, entry.title));
+          planned.push({ ...place, slug, title: entry.title, kind: "PROJECT", projectSlug: entry.projectSlug });
+        } else {
+          placements.set(claim(entry.slug), place);
+        }
+      }
+    }
+  });
+
+  const written = new Set(concepts.map((c) => c.slug));
+  const missing = [...placements.keys()].filter((s) => !written.has(s));
+  const unplaced = [...written].filter((s) => !placements.has(s));
+  if (missing.length || unplaced.length) {
+    throw new Error(`Outline mismatch. No lesson text: [${missing}]. Not in the outline: [${unplaced}]`);
+  }
+  return { placements, planned };
+}
 
 async function main() {
-  for (const level of levels) {
-    await prisma.level.upsert({
-      where: { index: level.index },
-      update: { slug: level.slug, title: level.title, description: level.description, colorTheme: level.colorTheme },
-      create: level,
-    });
+  const { placements, planned } = readOutline();
+
+  for (const [index, mod] of modules.entries()) {
+    const data = {
+      slug: mod.slug,
+      title: mod.title,
+      description: mod.description,
+      colorTheme: THEMES[index % THEMES.length],
+      badgeTitle: mod.badgeTitle ?? null,
+      completionXp: mod.completionXp ?? 0,
+    };
+    await prisma.level.upsert({ where: { index }, update: data, create: { index, ...data } });
   }
 
   const levelByIndex = new Map(
     (await prisma.level.findMany()).map((l) => [l.index, l])
   );
 
+  // Planned topics start as drafts. Re-seeding only moves them: anything
+  // written for them in /admin is left alone.
+  for (const p of planned) {
+    const place = {
+      levelId: levelByIndex.get(p.levelIndex)!.id,
+      section: p.section,
+      order: p.order,
+      kind: p.kind,
+      projectSlug: p.projectSlug ?? null,
+    };
+    await prisma.concept.upsert({
+      where: { slug: p.slug },
+      update: place,
+      create: {
+        ...place,
+        slug: p.slug,
+        title: p.title,
+        cardLabel: p.title,
+        oneLiner: "",
+        realWorldExamples: "[]",
+        tags: "[]",
+        published: false,
+      },
+    });
+  }
+
+  // Once a planned topic gets a real lesson (or leaves the outline), its empty
+  // placeholder has to go. Drafts with any text in them are kept.
+  const drafts = await prisma.concept.findMany({
+    where: {
+      published: false,
+      slug: { notIn: planned.map((p) => p.slug) },
+      explanations: { none: {} },
+      sections: { none: {} },
+      progress: { none: {} },
+    },
+    select: { id: true, slug: true },
+  });
+  const stale = drafts.filter((d) => /^m\d+-/.test(d.slug));
+  await prisma.concept.deleteMany({ where: { id: { in: stale.map((d) => d.id) } } });
+
   for (const c of concepts) {
-    const level = levelByIndex.get(c.levelIndex);
-    if (!level) throw new Error(`Level ${c.levelIndex} not found for concept ${c.slug}`);
+    const place = placements.get(c.slug)!;
+    const level = levelByIndex.get(place.levelIndex)!;
 
     const concept = await prisma.concept.upsert({
       where: { slug: c.slug },
@@ -1051,7 +1128,8 @@ async function main() {
         cardLabel: c.cardLabel,
         oneLiner: c.oneLiner,
         levelId: level.id,
-        order: c.order,
+        section: place.section,
+        order: place.order,
         estimatedMinutes: c.estimatedMinutes,
         realWorldExamples: JSON.stringify(c.realWorldExamples),
         tags: JSON.stringify(c.tags),
@@ -1063,7 +1141,8 @@ async function main() {
         cardLabel: c.cardLabel,
         oneLiner: c.oneLiner,
         levelId: level.id,
-        order: c.order,
+        section: place.section,
+        order: place.order,
         estimatedMinutes: c.estimatedMinutes,
         realWorldExamples: JSON.stringify(c.realWorldExamples),
         tags: JSON.stringify(c.tags),

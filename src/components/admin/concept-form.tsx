@@ -73,8 +73,12 @@ export function ConceptForm({
         <Input value={form.oneLiner} onChange={(e) => set("oneLiner", e.target.value)} />
       </Field>
 
+      <Field label="Section (heading inside the module, can be empty)">
+        <Input value={form.section} onChange={(e) => set("section", e.target.value)} />
+      </Field>
+
       <div className="grid gap-4 sm:grid-cols-3">
-        <Field label="Level">
+        <Field label="Module">
           <Select value={form.levelId} onValueChange={(v) => set("levelId", v as string)}>
             <SelectTrigger className="w-full">
               <SelectValue />

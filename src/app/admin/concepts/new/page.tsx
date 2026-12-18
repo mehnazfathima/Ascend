@@ -23,6 +23,7 @@ export default async function NewConceptPage() {
           cardLabel: "",
           oneLiner: "",
           levelId: levels[0]?.id ?? "",
+          section: "",
           order: 0,
           estimatedMinutes: 15,
           realWorldExamples: "",

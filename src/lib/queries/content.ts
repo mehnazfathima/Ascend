@@ -16,9 +16,23 @@ export async function getLevelsWithConcepts(userId?: string) {
   return levels;
 }
 
+/** The full course outline for the Learn page, including planned lessons (published: false). */
+export async function getCurriculum(userId?: string) {
+  return prisma.level.findMany({
+    orderBy: { index: "asc" },
+    include: {
+      completions: { where: { userId: userId ?? "__none__" } },
+      concepts: {
+        orderBy: { order: "asc" },
+        include: { progress: { where: { userId: userId ?? "__none__" } } },
+      },
+    },
+  });
+}
+
 export async function getConceptBySlug(slug: string, userId?: string) {
   const concept = await prisma.concept.findUnique({
-    where: { slug },
+    where: { slug, published: true },
     include: {
       level: true,
       explanations: true,

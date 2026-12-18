@@ -49,6 +49,7 @@ export type ConceptFormInput = {
   cardLabel: string;
   oneLiner: string;
   levelId: string;
+  section: string;
   order: number;
   estimatedMinutes: number;
   realWorldExamples: string; // newline separated
@@ -85,6 +86,7 @@ export async function upsertConceptAction(
     cardLabel: input.cardLabel.trim() || input.title.trim(),
     oneLiner: input.oneLiner.trim(),
     levelId: input.levelId,
+    section: input.section.trim(),
     order: input.order,
     estimatedMinutes: input.estimatedMinutes,
     realWorldExamples: toStringArrayJson(linesToArray(input.realWorldExamples)),

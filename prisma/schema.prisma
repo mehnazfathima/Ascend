@@ -36,6 +36,7 @@ model User {
   projects          UserProject[]
   stats             UserStats?
   resetTokens       PasswordResetToken[]
+  levelCompletions  UserLevelCompletion[]
 }
 
 model PasswordResetToken {
@@ -61,12 +62,27 @@ model UserStats {
 
 model Level {
   id          String    @id @default(cuid())
-  index       Int       @unique // 0..10
+  index       Int       @unique // module number, 0..20
   slug        String    @unique
   title       String
   description String
   colorTheme  String    @default("ember") // ember | forest | gold | slate | clay
+  badgeTitle   String? // badge earned by completing every published lesson
+  completionXp Int     @default(0) // bonus XP, awarded once
   concepts    Concept[]
+  completions UserLevelCompletion[]
+}
+
+// One row per learner per finished module, so badges and bonus XP are only given once.
+model UserLevelCompletion {
+  id       String   @id @default(cuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  levelId  String
+  level    Level    @relation(fields: [levelId], references: [id], onDelete: Cascade)
+  earnedAt DateTime @default(now())
+
+  @@unique([userId, levelId])
 }
 
 model Concept {
@@ -81,7 +97,10 @@ model Concept {
   estimatedMinutes  Int      @default(15)
   realWorldExamples String // JSON string array
   tags              String // JSON string array
-  published         Boolean  @default(true)
+  published         Boolean  @default(true) // false = draft, listed as "Coming soon"
+  section           String   @default("") // heading this lesson sits under within its module
+  kind              String   @default("LESSON") // LESSON | PROJECT
+  projectSlug       String? // for PROJECT: links to /projects/<slug>
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 

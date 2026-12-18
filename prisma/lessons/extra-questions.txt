@@ -1,0 +1,1163 @@
+Practice questions for the older lessons, whose text is in prisma/seed.ts.
+Same question format as in README.txt. Together with any question the lesson
+already has, each lesson must end up with exactly 3.
+
+=== python-basics
+? Which type holds True or False?
+- int
+- str
+* bool
+- float
+> int and float hold numbers, and str holds text.
+? What does a for loop do?
+- Stores a value
+* Repeats steps for each item in a collection
+- Ends the program
+- Converts text to a number
+> A while loop also repeats, but as long as a condition is true.
+? Why put code in a function?
+* So you can reuse it with different inputs
+- So it runs only once
+- So nobody can read it
+- Because variables need one
+> You write the steps once and call them by name whenever you need them.
+
+=== python-data-structures
+? You want to look up a phone number by a person's name. Which structure fits best?
+- A tuple
+- A set
+- A list
+* A dictionary
+> A dictionary stores values under keys, so the name leads straight to the number.
+? What happens if you put the same item into a set twice?
+- You get an error
+* It's kept only once
+- It's kept twice
+- The set is emptied
+> Sets hold unique items, so they're handy for removing duplicates.
+? Why use a tuple for a point such as (3, 5)?
+- Tuples can grow
+- Tuples sort themselves
+* The two values belong together and shouldn't change
+- Lists can't hold numbers
+> A tuple can't be changed after it's created.
+
+=== vectors-and-matrices
+? What is a vector?
+* A list of numbers
+- A grid of numbers
+- A single word
+- A type of chart
+> A grid with rows and columns is a matrix.
+? A dataset has 100 houses with 3 features each. What does the matrix usually look like?
+- 3 rows and 3 columns
+- 1 row and 300 columns
+- 103 rows and 1 column
+* 100 rows and 3 columns
+> There's one row for each example and one column for each feature.
+? Why does machine learning use matrices so much?
+- They look tidy on paper
+- They remove the need for data
+* Many calculations can be done on them quickly
+- They can store only small numbers
+> A prediction is often a matrix multiplication of inputs and weights.
+
+=== stats-essentials
+? A billionaire walks into a room. Which number changes the most?
+- The median income
+* The mean income
+- The number of chairs
+- The smallest income
+> One extreme value pulls the mean, while the median stays almost the same.
+? Two columns have a correlation of -0.9. What does that mean?
+* When one goes up, the other usually goes down
+- They have nothing in common
+- One certainly causes the other
+- Both always go up
+> The minus sign shows opposite directions, and 0.9 shows a strong link.
+? Ice cream sales and sunburn rise together. What can you conclude?
+- Ice cream causes sunburn
+- Sunburn makes people hungry
+- The data must be wrong
+* They're connected, but that doesn't prove that one causes the other
+> Sunny weather explains both. Correlation isn't proof of a cause.
+
+=== probability-basics
+? What range can a probability have?
+- 1 to 10
+- -1 to 1
+* 0 to 1
+- 0 to infinity
+> 0 means impossible and 1 means certain.
+? A model says cat 0.85, dog 0.10, bird 0.05. What does it predict?
+* Cat, and it's fairly confident
+- Bird, the rarest
+- Nothing, because it's below 1
+- Dog, the middle value
+> The highest probability becomes the prediction, and its size shows the confidence.
+? What does a normal distribution look like?
+- A straight line
+- Two equal towers
+- A staircase
+* A bell, with most values near the average
+> Values far from the average become rarer and rarer.
+
+=== derivatives-and-gradients
+? What does a derivative tell you?
+- The largest value of a function
+* How much the output changes when the input changes a little
+- The number of inputs
+- The average of all outputs
+> It's the slope at that point.
+? In gradient descent, why does the model step in the opposite direction of the gradient?
+- To use less memory
+- To make the error larger
+* To go downhill, towards a smaller error
+- To visit every point
+> The gradient points uphill, so the opposite direction lowers the loss.
+
+=== numpy-pandas
+? What does array * 2 do to a NumPy array?
+- Makes it twice as long
+* Doubles every number in it
+- Gives an error
+- Copies it twice
+> This is vectorization: one operation on all the numbers, without writing a loop.
+? What is a pandas DataFrame?
+- A picture frame
+- A single number
+- A type of chart
+* A table with rows and named columns
+> It's similar to a spreadsheet, but you work with it in code.
+? Why is NumPy usually faster than a Python loop?
+* The looping happens in optimized C code
+- It skips some numbers
+- It uses the internet
+- It rounds everything
+> You write less code, and it runs faster.
+
+=== what-is-ai
+? Which sentence describes AI best?
+- A robot that looks like a person
+- A single program made by one company
+* Many techniques for tasks that normally need human thinking
+- Any machine with a screen
+> AI is an umbrella term for a whole toolbox of techniques.
+? How do most modern AI systems learn their rules?
+* From examples in data
+- Someone writes each rule by hand
+- They're born with them
+- From the computer's manual
+> Older systems often used hand-written rules, but most of today's learn patterns.
+? Which of these is usually NOT AI?
+- A chatbot
+- Face recognition on a phone
+- Film recommendations
+* A light switch
+> A light switch makes no decision that would need thinking.
+
+=== ai-ml-dl
+? Which sentence is true?
+- Machine learning is larger than AI
+* Deep learning is a part of machine learning
+- AI is a part of deep learning
+- All three are unrelated
+> Think of nested circles: AI outside, then machine learning, then deep learning.
+? A chess program follows rules written by people and learns nothing. What is it?
+- Deep learning
+- Machine learning
+* AI, but not machine learning
+- None of these can play chess
+> Without learning from data, it isn't machine learning.
+? Where is deep learning especially strong?
+- Adding two numbers
+- Tables with ten rows
+- Tasks without any data
+* Images, sound and text
+> It finds useful features in messy data by itself.
+
+=== data-and-features
+? You want to predict the price of a house. Which of these is a feature?
+* The number of bedrooms
+- The sale price
+- The name of the model
+- The accuracy
+> A feature is information that goes in. The price is the target.
+? What is one row in a typical training table?
+- One model
+- One feature of all houses
+* One example, with its features and its target
+- One error message
+> Each past sale is a row: its details and the price it sold for.
+
+=== models-and-training
+? Which of these is learned automatically during training?
+- The number of trees
+* The slope of a fitted line
+- The learning rate
+- The name of the project
+> Parameters are learned. Hyperparameters are chosen by a person.
+? What is inference?
+- Collecting data
+- Deleting a model
+- Choosing the hyperparameters
+* Using a finished model on new data
+> Nothing is learned in this step. Input goes in and a prediction comes out.
+? What happens in each training step?
+* The model predicts, the error is measured and the parameters are adjusted
+- A person rewrites the code
+- The test data is changed
+- The model gets a new name
+> Repeating this many times makes the error smaller.
+
+=== train-test-validation
+? When should you use the test data?
+- Every day during development
+- To teach the model
+* Once, at the very end
+- Never
+> If you look at it early and adjust to it, the result is no longer honest.
+? What is validation data for?
+- Training the first layer
+* Comparing settings while you build the model
+- Storing backups
+- Showing to customers
+> You can choose the best settings without touching the test data.
+? A copy of some test rows ended up in the training data. What is the problem?
+- The file is too large
+- Training stops
+- The model becomes slower
+* The test score will look better than the model really is
+> This is called leakage. The model has already seen the answers.
+
+=== linear-regression
+? What does the slope tell you?
+* How much the prediction changes when the input goes up by one
+- The prediction when the input is zero
+- The number of data points
+- Whether the data is correct
+> The prediction at zero is called the intercept.
+? Why are the errors often squared?
+- To make them negative
+- To count the features
+* So that big misses count much more than small ones
+- To save memory
+> An error of 10 counts a hundred times as much as an error of 1.
+
+=== logistic-regression
+? What kind of question is logistic regression for?
+- "How much will it cost?"
+* "Is this email spam or not?"
+- "What will the temperature be?"
+- "How many will come?"
+> Despite its name, it's used for classification.
+? What does the sigmoid function do?
+- Removes missing values
+- Draws the data
+- Sorts the features
+* Squeezes any number into a value between 0 and 1
+> That value can then be read as a probability.
+
+=== knn
+? How does KNN decide on the class of a new point?
+* It looks at the closest known examples and takes a vote
+- It flips a coin
+- It asks a list of yes/no questions
+- It draws a straight line
+> K is the number of neighbours that may vote.
+? What may happen if K is very small, such as 1?
+- Every answer is the same
+- The model becomes a neural network
+* One odd data point can change the result
+- It no longer needs data
+> A larger K is smoother, but can blur the border between classes.
+? Why is KNN called a lazy learner?
+- It gives no answers
+- It works only at night
+- Its inventor was lazy
+* It just stores the data and does the work when you ask
+> So training is quick, but each prediction can be slow with a lot of data.
+
+=== decision-trees
+? How does a decision tree reach its answer?
+- By averaging all the data
+* By asking one question after another about the features
+- By comparing pictures
+- By guessing at random
+> You can follow the path of questions from the top to the answer.
+? What is the main weakness of a single deep tree?
+- It can't handle numbers
+- It can't be explained
+* It tends to overfit
+- It needs a GPU
+> It memorises details of the training data. Limiting its depth helps.
+? Why would a bank like a small decision tree?
+* It can explain each decision
+- It's always right
+- It needs no data
+- It hides its reasons
+> A person can read the questions that led to the result.
+
+=== random-forest
+? What is a random forest?
+- One very deep tree
+- A random guess
+- A type of neural network
+* Many different trees that vote together
+> Combining several models is called ensemble learning.
+? Why should the trees be different from each other?
+- It looks more natural
+* Then their mistakes are more likely to cancel out
+- It saves disk space
+- The same trees would be illegal
+> If all trees were the same, they'd all make the same mistake.
+? How does the forest make its trees different?
+- By giving them different names
+- By training them in different countries
+* By using random samples of rows and features
+- By changing the right answers
+> Each tree sees a slightly different view of the data.
+
+=== kmeans-clustering
+? Who chooses the number of groups, K?
+* You do, before the algorithm starts
+- The labels
+- The computer's clock
+- The largest group
+> Methods such as the elbow plot can help you choose.
+? Why is K-Means called unsupervised learning?
+- Nobody is allowed to watch it
+- It has no settings
+- It makes no calculations
+* The data has no right answers to learn from
+> It looks for groups that are already in the data.
+? What happens after each point has joined its nearest centroid?
+- The points are deleted
+* Each centroid moves to the middle of its points
+- K is doubled
+- The algorithm always stops
+> These two steps repeat until the centroids hardly move.
+
+=== model-evaluation
+? What does recall tell you?
+- How fast the model is
+- Of those we marked as positive, how many were right
+* Of all real positive cases, how many we found
+- The size of the dataset
+> The second option describes precision.
+? A spam filter must not hide real emails. Which number matters most?
+* Precision
+- Recall
+- R²
+- The number of layers
+> High precision means that what it marks as spam really is spam.
+
+=== bias-variance
+? A model does badly on the training data and on new data. What is this?
+- Overfitting
+* Underfitting
+- Perfect balance
+- Data leakage
+> The model is too simple to learn the real pattern.
+? What does regularization do?
+- It adds wrong labels
+- It makes training data larger
+- It removes the test data
+* It limits how flexible the model is, to reduce overfitting
+> For example, it can punish very large weights.
+
+=== pca
+? What is PCA used for?
+- Adding more features
+* Turning many features into a few that keep most of the information
+- Labelling images
+- Writing SQL
+> It finds new directions that capture most of the variation.
+? What does the first principal component show?
+* The direction in which the data varies the most
+- The first column of the table
+- The most expensive feature
+- The average of all labels
+> Each further component captures most of what remains.
+? Why might you reduce data to two components?
+- Computers can only handle two numbers
+- It makes the labels correct
+* You can then draw it as a picture
+- It removes all errors
+> It can also speed up training and reduce noise.
+
+=== neural-networks
+? What does a neuron do first with its inputs?
+- Sorts them by size
+- Deletes the small ones
+- Turns them into text
+* Multiplies each by a weight and adds them up
+> Then it adds a bias and uses an activation function.
+? What are hidden layers?
+- Layers that don't work
+* The layers between input and output
+- Layers with secret data
+- The training data
+> Each one builds more complex features from the layer before.
+? What does "deep" mean in deep learning?
+- The network thinks about life
+- The data is very old
+* The network has many layers
+- The results are hard to read
+> More layers can learn more complex patterns, but need more data and computing.
+
+=== activation-functions
+? What would happen without activation functions?
+* Many layers would do no more than a single linear one
+- The network would be perfect
+- The weights would disappear
+- Training would need no data
+> The small bend in each neuron makes complex patterns possible.
+? Which function fits the last layer when you choose between ten classes?
+- ReLU
+- No function exists for that
+- A sine wave
+* Softmax
+> It turns the scores into probabilities that add up to 1.
+
+=== loss-functions
+? What does a loss function give you?
+- A list of features
+* One number that says how wrong the model is
+- The speed of the model
+- A new dataset
+> Training tries to make this number smaller.
+? Which loss is the usual choice for predicting a house price?
+* Mean squared error
+- Cross-entropy
+- Softmax
+- Accuracy
+> Cross-entropy is the usual choice for classification.
+? What does cross-entropy punish the hardest?
+- Unsure answers
+- Correct answers
+* Wrong answers given with great confidence
+- Slow answers
+> Being 99% sure and wrong costs much more than being 55% sure and wrong.
+
+=== backpropagation
+? What does backpropagation find out?
+- Which data is missing
+- How many layers are needed
+- The name of the class
+* How much each weight contributed to the error
+> It works backwards through the network with the chain rule.
+? What happens in the right order during training?
+- Update, loss, prediction, gradients
+* Prediction, loss, gradients, update
+- Loss, update, prediction, gradients
+- Gradients, prediction, update, loss
+> This cycle repeats many times.
+? What is an epoch?
+- One weight
+- A type of layer
+* One full pass through the training data
+- The final test
+> Networks are usually trained for several epochs.
+
+=== cnn
+? What does a filter in a CNN do?
+* Slides over the image and looks for a pattern
+- Deletes blurred images
+- Changes the file name
+- Counts the images
+> The filter's numbers are learned during training.
+? Why can a CNN find a cat in any corner of a photo?
+- It has one filter for each corner
+- Cats always look the same
+- It turns the photo into text
+* It uses the same filter at every position
+> So it doesn't need to learn the pattern again for each place.
+? What does pooling do?
+- Adds colour
+* Makes the feature maps smaller and keeps the most important parts
+- Collects more photos
+- Labels the images
+> That means less computing in the next layers.
+
+=== rnn-lstm
+? What kind of data were RNNs made for?
+- Single numbers
+- Data without any order
+* Sequences, such as text or sound
+- Only photos
+> They read step by step and carry a memory forward.
+? What problem do plain RNNs have?
+* They forget things from far back in a long sequence
+- They can't read short words
+- They need no training
+- They only work with pictures
+> The memory of the first word fades after many steps.
+? How does an LSTM remember for longer?
+- It saves everything to disk
+- It reads the text twice
+- It uses only short sentences
+* It has gates that learn what to keep and what to forget
+> Important information can survive through many more steps.
+
+=== transfer-learning
+? What is transfer learning?
+- Copying files to another computer
+* Adapting a trained model to a new, smaller task
+- Training two models at once
+- Translating text
+> You don't have to start from nothing.
+? You have only 500 photos of plants. What is a sensible start?
+- Train a huge network from scratch
+- Give up
+* Use a pretrained image model and retrain its last layers
+- Delete half of the photos
+> The model already knows edges, shapes and textures.
+? Why use a small learning rate for fine-tuning?
+* So the useful knowledge isn't overwritten
+- To make the files smaller
+- Because large numbers aren't allowed
+- To skip the test
+> Small steps adjust the model without destroying what it has learned.
+
+=== cv-basics
+? What is a digital image to a computer?
+- A list of words
+- A feeling
+- One large number
+* A grid of numbers
+> Each pixel is stored as one or more numbers.
+? A colour image is 224 x 224 x 3. What does the 3 stand for?
+- Three images
+* Red, green and blue
+- Three objects
+- Three sizes
+> A greyscale image needs only one number for each pixel.
+? Why are pixel values often scaled to between 0 and 1?
+- To make the photo darker
+- To hide the content
+* Models learn better from inputs in a consistent range
+- Pixels can't be larger than 1
+> Images are often resized to the same dimensions for a similar reason.
+
+=== data-augmentation
+? What is data augmentation?
+* Making changed copies of your training examples
+- Buying more photos
+- Deleting bad photos
+- Labelling by hand
+> Flipping, cropping and brightness changes are common examples.
+? Which change is a bad idea when reading handwritten digits?
+- A slightly darker image
+- A very small rotation
+- A little noise
+* Turning the image upside down
+> A 6 would look like a 9, so the label would be wrong.
+? What does augmentation help against?
+- Slow internet
+* Overfitting
+- Missing labels
+- Full disks
+> The model sees more variety and memorises less.
+
+=== image-classification
+? What does an image classifier give you?
+- A box around each object
+- A new image
+* A label for the whole image
+- A label for each pixel
+> Boxes come from object detection, and pixel labels from segmentation.
+? Why do most people start from a pretrained model?
+* It needs far less of your own data
+- It's required by law
+- It never makes mistakes
+- It contains your photos already
+> It has already learned general patterns from a large set of images.
+
+=== object-detection
+? What does object detection add to classification?
+- Better colours
+- Sound
+- A longer label
+* Where each object is
+> It draws a box around each object and names it.
+? What does YOLO stand for?
+- Your Object Looks Old
+* You Only Look Once
+- Yellow Or Light Orange
+- Yearly Online Learning Order
+> It looks at the whole image in one pass, which makes it fast.
+? How do you judge whether a predicted box is good?
+- By its colour
+- By its file size
+* By how well it overlaps the true box
+- By counting its corners
+> The label must be right as well.
+
+=== image-segmentation
+? What does segmentation label?
+* Each pixel
+- Only the whole image
+- Only the corners
+- The file name
+> You get an exact outline instead of a rough box.
+? Two people stand close together. What does instance segmentation give you?
+- One area called "person"
+- No result
+- One box around both
+* A separate mask for each person
+> Semantic segmentation would mark both with the same label.
+? When is segmentation better than a box?
+- When you only need to count files
+* When the exact shape matters, as with a tumour in a scan
+- When the image has no objects
+- When you have no labels at all
+> A box would also include a lot of the surroundings.
+
+=== nlp-basics
+? What is tokenization?
+- Translating a text
+- Deleting a text
+* Splitting text into small pieces
+- Counting the pages
+> The pieces can be words or parts of words.
+? What does a bag of words ignore?
+* The order of the words
+- How often a word appears
+- The words themselves
+- Long words
+> So "dog bites man" and "man bites dog" look the same to it.
+
+=== word-embeddings
+? What is a word embedding?
+- A dictionary entry
+- A drawing of a word
+- The number of letters
+* A list of numbers that stands for a word's meaning
+> Words used in similar ways get similar numbers.
+? Which two words should be closest together?
+- King and banana
+* King and queen
+- Queen and bicycle
+- Banana and bicycle
+> They appear in similar contexts, so their vectors are similar.
+? How are embeddings learned?
+- A person types them in
+- From a table of synonyms
+* From the words around each word in lots of text
+- From the alphabet
+> The model learns by predicting words from their neighbours.
+
+=== sentiment-analysis
+? What does sentiment analysis find out?
+* Whether a text sounds positive, negative or neutral
+- Who wrote a text
+- The language of a text
+- How long a text is
+> It's a kind of text classification.
+? Why is "Oh great, another delay" difficult?
+- It's too short
+- It has no verb
+- It contains a comma
+* It's sarcasm: the word "great" isn't meant as praise
+> Looking only at single words leads to the wrong answer.
+? What can a shop use it for?
+- Printing labels
+* Finding unhappy customers among thousands of reviews
+- Calculating tax
+- Storing passwords
+> A person can then read the most important ones.
+
+=== named-entity-recognition
+? What does NER find in a text?
+- Spelling mistakes
+- The mood
+* Names of people, places, companies, dates and amounts
+- The longest sentence
+> It also says which type each one is.
+? "Maria moved to Austin." What type is Austin here?
+- Person
+* Location
+- Date
+- Money
+> The surrounding words help the model decide.
+? How is NER different from sentiment analysis?
+* It labels single words, not the whole text
+- It works only with images
+- It needs no text
+- It gives each text a star rating
+> The result is a list of entities that you can store in a table.
+
+=== transformers-attention
+? What does attention let a model do?
+- Read louder
+- Ignore long texts
+- Work without training
+* Decide which other words matter for understanding a word
+> The distance between the words isn't a problem.
+? "The trophy didn't fit in the suitcase because it was too big." What does "it" mean?
+- The suitcase
+* The trophy
+- The room
+- The owner
+> Attention helps a model connect "it" with the right word.
+? Why are transformers faster to train than RNNs?
+- They use shorter texts
+- They skip most words
+* They can process a whole sequence at the same time
+- They need no hardware
+> RNNs have to read one step after another.
+
+=== llms-prompting
+? What is a language model trained to do at its core?
+* Predict the next token
+- Search the web
+- Store every book
+- Check facts
+> From this simple task, many abilities appear.
+? What is few-shot prompting?
+- Asking several times
+- Using very short prompts
+- Asking a few people
+* Showing some examples of the result you want
+> The model copies the pattern of the examples.
+? Which prompt will probably work best?
+- "Write something."
+* "Write a friendly email of 80 words that moves our meeting to Friday."
+- "Email!"
+- "You know what I need."
+> It names the task, the tone, the length and the content.
+
+=== hallucinations-limitations
+? What is a hallucination in a language model?
+- A slow answer
+- A refusal
+* A confident answer that's wrong or made up
+- A spelling mistake
+> It can sound just as convincing as a right answer.
+? Why do they happen?
+* The model predicts likely text and doesn't check facts by itself
+- The computer is too warm
+- The user typed too fast
+- The model wants to lie
+> "Sounds right" and "is right" are different things.
+? What should you do with a medical answer from a chatbot?
+- Follow it at once
+- Ask it whether it's sure, and then trust it
+- Share it with everyone
+* Check it with a professional or a reliable source
+> For important decisions, a person should always check.
+
+=== embeddings-vector-search
+? You search "cheap laptop" and find "affordable notebook". Why does this work?
+- The words are spelled alike
+* Both phrases have similar meanings, so their vectors are close
+- Someone made a list of all synonyms
+- It was luck
+> Keyword search would miss it, because no word matches.
+? What does a vector database do especially well?
+- Drawing charts
+- Sending emails
+* Finding the nearest vectors quickly
+- Training language models
+> It can search through millions of embeddings.
+? What is stored in an embedding?
+* Numbers that represent the meaning of a text
+- The text in another language
+- A picture of the text
+- A password
+> Texts with similar meanings have similar numbers.
+
+=== rag
+? What does RAG do before the model answers?
+- Retrains the model
+- Deletes old documents
+- Shortens the question to one word
+* Finds matching documents and gives them to the model
+> It's like an open-book exam.
+? Your company's rules changed yesterday. What must you do in a RAG system?
+- Train a new language model
+* Update the documents in the database
+- Wait for the next model version
+- Nothing can be done
+> That's a big advantage over fine-tuning for facts that change.
+? The answer is wrong. What should you check first?
+- The colour of the website
+- The price of the model
+* Whether the right passages were found
+- The length of the company's name
+> If the search finds the wrong text, the model has little chance.
+
+=== fine-tuning-llms
+? What does fine-tuning change?
+* The weights of the model
+- Only the question
+- The keyboard
+- The documents in a database
+> Prompting only steers the model at the moment you ask.
+? When is fine-tuning worth considering?
+- For one question
+- To add today's news
+- When you have no examples
+* When you need the same style or format again and again
+> Try a good prompt first. It's quicker and cheaper.
+? What do parameter-efficient methods do?
+- Remove the training data
+* Train only a small number of extra weights
+- Double the model
+- Avoid all testing
+> This makes fine-tuning much cheaper.
+
+=== diffusion-models
+? What does a diffusion model start with when it makes an image?
+- A photo from the internet
+- An empty white page
+* Random noise
+- A list of colours
+> It removes the noise step by step until an image appears.
+? What does the model learn during training?
+* To predict and remove noise from images
+- To copy images pixel by pixel
+- To name each image
+- To print photos
+> It sees real images with more and more noise added.
+? What does the text prompt do?
+- It trains the model again
+- It chooses the file name
+- It makes the image smaller
+* It guides what should appear in the image
+> At each step, the result is pushed towards the description.
+
+=== ai-agents
+? What can an agent do that a plain language model can't?
+- Write a sentence
+* Use tools and act on the results
+- Answer a question
+- Translate a word
+> For example, it can search the web or run code.
+? Who actually runs the tool in tool calling?
+- The language model itself
+- The keyboard
+* The application around the model
+- The user's printer
+> The model only asks for the call. The app runs it and returns the result.
+? What is the right order in an agent's loop?
+* Plan, act, look at the result, repeat
+- Act, stop, plan, sleep
+- Look, delete, repeat, plan
+- Repeat, repeat, repeat, act
+> It goes on until the task is done or a limit is reached.
+
+=== mlops-basics
+? What is MLOps about?
+- Inventing new algorithms
+- Designing logos
+- Buying computers
+* Running models reliably in real life
+> It includes versions, testing, deployment and monitoring.
+? A model's code hasn't changed, but its results get worse. Why?
+- The code is tired
+* The world and the incoming data have changed
+- Files shrink over time
+- It was used too often
+> That's why a live model needs constant monitoring.
+? Why store versions of data and models?
+- To fill the disk
+- It's only for decoration
+* So you can repeat a result or go back to an older version
+- So that nobody can use them
+> Without versions, you can't tell what produced a result.
+
+=== model-deployment
+? What does deployment mean?
+* Making a model available for others to use
+- Training a model for longer
+- Deleting old models
+- Drawing a diagram
+> Often this means putting it behind an API.
+? Scores for all customers are calculated every night. What is this called?
+- Online inference
+- Live training
+- Streaming
+* Batch inference
+> Online inference answers each request straight away.
+? Why put the model server in a container?
+- To make it secret
+* So it runs the same way on every computer
+- To improve its accuracy
+- To avoid testing
+> The container includes everything the server needs.
+
+=== model-monitoring
+? What is data drift?
+- A lost file
+- A slow network
+* The incoming data changes compared with the training data
+- A wrong password
+> For example, customers start to behave differently.
+? Fraudsters find new tricks, and the old warning signs no longer work. What is this?
+* Concept drift
+- Overfitting
+- Data augmentation
+- Caching
+> The relationship between the input and the right answer has changed.
+? The true answers arrive only after weeks. What can you watch until then?
+- Nothing
+- The weather
+- The number of files
+* Changes in the inputs and predictions
+> Sudden changes can be an early warning.
+
+=== ab-testing-models
+? What happens in an A/B test of two models?
+- Both are deleted
+* Some users get the new one and the rest get the old one
+- All users get both
+- Only the developers decide
+> Then you compare what really happens in the two groups.
+? A model is better on old test data. Why test it with real users too?
+- Test data is illegal
+- Real users are cheaper
+* Better scores don't always lead to better real results
+- To make the model larger
+> For example, accuracy may rise while sales don't.
+? What is a shadow deployment?
+* The new model runs on real data, but users don't see its results
+- A model that works at night
+- A copy for hackers
+- A website with a dark design
+> You can find problems without any risk for users.
+
+=== latency-cost
+? What is latency?
+- The cost of a model
+- The number of users
+- The size of the data
+* The time until you get an answer
+> Throughput is how many requests can be handled each second.
+? Many users ask exactly the same question. What saves time and money?
+- A larger model
+* A cache
+- More training
+- A longer prompt
+> The stored answer is used again, so nothing has to be calculated.
+? What does quantization do?
+- Adds more layers
+- Collects more data
+* Uses less precise numbers to make a model smaller and faster
+- Translates the answers
+> You usually lose only a little accuracy.
+
+=== robotics-ai
+? Why is AI for robots harder than for a photo app?
+* Mistakes happen in the real world and there's little time to react
+- Robots have no computers
+- Robots can't have cameras
+- Photos are always perfect
+> Friction, weight and surprises make it difficult too.
+? Why train a robot in a simulation first?
+- It's more fun to watch
+- Real robots can't learn
+- Simulations are always exact
+* It's faster and nothing gets broken
+> After that, the skill has to be tested carefully on the real robot.
+? What does "control" mean in robotics?
+- Watching the employees
+* Turning a decision into exact movements
+- Storing the videos
+- Switching the robot off
+> It also has to deal with things such as friction and momentum.
+
+=== bias-fairness
+? Where can unfair results come from?
+- Only from bad programmers
+- Only from slow computers
+* From old data, human labels or the goal that was chosen
+- Never from data
+> A model can repeat past injustice without anyone intending it.
+? Why is "fair" hard to define for a model?
+* Different definitions of fairness can contradict each other
+- Computers don't know the word
+- It's always the same as accuracy
+- There's no data about people
+> People have to decide which definition fits the situation.
+
+=== ai-safety-alignment
+? What is alignment about?
+- Straight lines in a design
+- Faster training
+- More users
+* Making AI do what we really want, not only what we literally said
+> The two can differ in surprising ways.
+? An app is rewarded only for clicks and starts to show angry posts. What is this?
+- Underfitting
+* Reward hacking
+- Data augmentation
+- A network error
+> It reaches the goal that was measured, but not the one that was meant.
+? What is a jailbreak?
+- A stolen computer
+- A broken update
+* An attempt to trick a model into ignoring its rules
+- A new type of model
+> Developers test for this before and after release.
+
+=== privacy-data-protection
+? What does it mean that a model memorizes data?
+* It can repeat rare pieces of its training text word for word
+- It understands people's feelings
+- It saves your screen
+- It forgets nothing you say
+> That's a risk if the text contained private information.
+? What should happen to names and phone numbers before training?
+- They should be printed
+- They should be moved to the top
+- Nothing
+* They should be removed if they aren't needed
+> Data you don't have can't leak.
+? What is the GDPR?
+- A programming language
+* A European law about personal data
+- A type of model
+- A graphics card
+> Many countries have similar laws. India has its own data protection act.
+
+=== explainability
+? What is a black-box model?
+- A model without data
+- A model in a black case
+* A model whose decisions are hard for people to understand
+- A broken model
+> Large neural networks are a typical example.
+? When is an explanation especially important?
+* When someone is refused a loan
+- When a film is recommended
+- When a photo gets a filter
+- When a game picks a colour
+> People affected by serious decisions should be able to learn why.
+? Which model is easiest to explain?
+- A deep neural network
+- A forest of 500 trees
+- A large language model
+* A small decision tree
+> You can read its questions one by one.
+
+=== ai-regulation
+? What does risk-based regulation mean?
+- All AI is forbidden
+* The higher the possible harm, the stricter the rules
+- Only large companies have rules
+- Every app has the same rules
+> A spam filter needs less control than a system that decides on jobs.
+? Which use would usually count as high-risk?
+- Sorting holiday photos
+- Suggesting a song
+* Choosing who gets a job interview
+- Correcting spelling
+> It can strongly affect a person's life.
+? What is AI governance inside a company?
+* Clear rules and responsibilities for how AI is built and used
+- A new logo
+- A faster server
+- A type of training data
+> It includes reviews before release and a person who's accountable.
+
+=== ai-in-healthcare
+? What is the usual role of AI in a hospital?
+- It replaces all doctors
+- It decides alone on treatment
+- It's used only for music
+* It helps professionals, who make the final decision
+> It can point to something that deserves a closer look.
+? How does AI help to find new medicines?
+- It tastes them
+* It predicts which substances are worth testing
+- It skips all the tests
+- It writes the price tags
+> Testing is very expensive, so a shorter list saves a lot of time.
+? Why are the rules so strict here?
+- Hospitals have old computers
+- Doctors dislike software
+* Mistakes can harm people, and the data is very private
+- The models are small
+> Systems must be tested carefully before they're used.
+
+=== ai-in-finance
+? What must a fraud model balance?
+* Catching fraud and not blocking honest customers
+- Colours and fonts
+- Training and sleeping
+- Cash and coins
+> That's the balance between recall and precision.
+? What does a credit scoring model estimate?
+- A person's character
+- The price of gold
+- Tomorrow's weather
+* How likely someone is to repay a loan
+> Because this affects people's lives, fairness and explanations matter.
+? Why did finance begin using machine learning early?
+- Banks like robots
+* It had lots of tidy past data and clear goals
+- It had no rules
+- It needed no accuracy
+> Fraud or no fraud, repaid or not: the results are easy to measure.
+
+=== ai-in-retail
+? What does collaborative filtering use?
+- The shop's opening hours
+- The weight of a product
+* The behaviour of similar customers
+- The photographer's name
+> "People like you also bought this."
+? Why is a wrong sales forecast expensive?
+* Too much stock costs money, and too little loses sales
+- The computer must be replaced
+- Customers must pay more tax
+- Forecasts are always free
+> A good forecast keeps the right amount on the shelves.
+? What is a concern with personal recommendations?
+- They use too many colours
+- They're always wrong
+- They need paper
+* They collect a lot of data about people's behaviour
+> Shops should collect only what they need and say what it's for.
+
+=== self-driving-cars
+? What does the perception part do?
+- Chooses the music
+* Recognises what's around the car
+- Pays for parking
+- Plans the holiday
+> It uses cameras and other sensors, such as radar or lidar.
+? A system asks, "Will that person cross the road?" Which part is this?
+- Perception
+- Painting
+* Prediction
+- Pooling
+> Planning then decides what the car should do.
+? Why are millions of situations tested in simulation?
+* Dangerous situations can be tried without hurting anyone
+- Real roads are closed
+- Cars can't drive in cities
+- It replaces all road tests
+> Rare events can also be repeated as often as needed.
+
+=== ai-in-education
+? What does adaptive learning do?
+- Gives everyone the same page
+- Grades by age
+- Removes all tests
+* Adjusts the next step to what a student already knows
+> It repeats shaky topics and skips the ones you've mastered.
+? What is the best role for AI in a classroom?
+- Replacing the teacher
+* Supporting the teacher and the students
+- Watching students at home
+- Doing all the homework
+> The human relationship stays at the centre.
+? You get stuck on an exercise. How do you learn most from an AI tutor?
+- Copy the full answer
+- Close the book
+* Ask for a hint and then try again yourself
+- Ask it to take the test for you
+> The learning happens while you're thinking.

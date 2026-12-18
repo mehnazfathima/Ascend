@@ -1,4 +1,4 @@
-const NODE_COUNT = 11;
+const NODE_COUNT = 21;
 const NODE_COLORS = [
   "var(--chart-1)",
   "var(--chart-2)",
@@ -45,7 +45,7 @@ export function KnowledgeMapVisual() {
               key={`node-${i}`}
               cx={pos.cx}
               cy={pos.cy}
-              r={9}
+              r={7}
               fill={NODE_COLORS[i % NODE_COLORS.length]}
             />
           ))}

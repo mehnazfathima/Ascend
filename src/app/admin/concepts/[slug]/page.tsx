@@ -47,6 +47,7 @@ export default async function EditConceptPage({
           cardLabel: concept.cardLabel,
           oneLiner: concept.oneLiner,
           levelId: concept.levelId,
+          section: concept.section,
           order: concept.order,
           estimatedMinutes: concept.estimatedMinutes,
           realWorldExamples: parseStringArray(concept.realWorldExamples).join("\n"),

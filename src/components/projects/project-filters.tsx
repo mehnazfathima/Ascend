@@ -5,7 +5,9 @@ import type { ProjectDifficulty } from "@/lib/constants";
 
 const DOMAINS = [
   { value: "", label: "All domains" },
-  { value: "tabular", label: "Tabular / ML" },
+  { value: "programming", label: "Programming" },
+  { value: "web", label: "Web & Backend" },
+  { value: "tabular", label: "Data & ML" },
   { value: "computer-vision", label: "Computer Vision" },
   { value: "nlp", label: "NLP" },
   { value: "genai", label: "Generative AI" },

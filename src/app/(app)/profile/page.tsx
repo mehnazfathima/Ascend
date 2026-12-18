@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Flame, Zap, BookOpenCheck, Swords, Target } from "lucide-react";
+import { Flame, Zap, BookOpenCheck, Swords, Target, Award } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { getProfileData } from "@/lib/queries/profile";
 import { EditProfileForm } from "@/components/profile/edit-profile-form";
@@ -16,7 +16,7 @@ function initials(name: string) {
 export default async function ProfilePage() {
   const session = await auth();
   const data = await getProfileData(session!.user.id);
-  const { user, stats, completedConcepts, skillTestAttempts, arena, projects } = data;
+  const { user, stats, completedConcepts, skillTestAttempts, arena, projects, badges } = data;
 
   const bestScore = skillTestAttempts.reduce(
     (max, a) => Math.max(max, a.scorePercent ?? 0),
@@ -59,6 +59,22 @@ export default async function ProfilePage() {
           shareText={`I've completed ${completedConcepts.length} AI concepts on ASCEND with a ${stats?.streakCount ?? 0}-day streak. Learn AI from zero at ASCEND.`}
         />
       </div>
+
+      {badges.length > 0 && (
+        <div>
+          <h2 className="mb-4 font-heading text-lg font-semibold">Badges</h2>
+          <ul className="flex flex-wrap gap-2">
+            {badges.map((b) => (
+              <li
+                key={b.id}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-sm font-medium"
+              >
+                <Award className="size-4 text-primary" /> {b.level.badgeTitle ?? b.level.title}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {skillTestAttempts.length > 0 && (
         <div className="rounded-2xl border border-border bg-card p-6">

@@ -18,8 +18,9 @@ export function MarkCompleteButton({
 
   function toggle() {
     startTransition(async () => {
-      await setConceptProgressAction(conceptSlug, completed ? "NOT_STARTED" : "COMPLETED");
-      if (!completed) toast.success("Concept completed — +20 XP");
+      const { earned } = await setConceptProgressAction(conceptSlug, completed ? "NOT_STARTED" : "COMPLETED");
+      if (!completed) toast.success("Lesson completed — +20 XP");
+      if (earned) toast.success(`${earned.badge} earned — +${earned.xp} XP`);
     });
   }
 

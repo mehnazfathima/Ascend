@@ -25,6 +25,7 @@ export type RoadmapResult = {
 type LevelWithConcepts = {
   index: number;
   title: string;
+  description: string;
   colorTheme: string;
   concepts: {
     id: string;
@@ -36,16 +37,10 @@ type LevelWithConcepts = {
   }[];
 };
 
-const LEVEL_WHY: Record<number, string> = {
-  0: "Builds the foundational mental model everything else in AI sits on.",
-  1: "The Python skills you'll lean on in almost every exercise ahead.",
-  2: "The math intuition behind how models actually learn.",
-  3: "Core machine learning — the algorithms behind most real-world AI systems.",
-  4: "Deep learning — how modern neural networks are built and trained.",
-  5: "Specialized skills for working with images and vision models.",
-  6: "Specialized skills for working with text and language.",
-  7: "The cutting edge — LLMs, agents, and generative systems.",
-};
+// Module numbers from prisma/curriculum.ts that the survey lets people skip.
+const COMPUTER_FUNDAMENTALS = 1;
+const PYTHON = 2;
+const MATH = 5;
 
 function skipCount(total: number, tier: 0 | 1 | 2) {
   if (tier === 2) return total;
@@ -71,19 +66,10 @@ export function generateRoadmap({
   const goal = getCareerGoal(input.careerGoal);
   const relevant = new Set(goal.levelIndexes);
 
-  const selfAssessedSkip: Record<number, number> = {
-    0: skipCount(
-      levels.find((l) => l.index === 0)?.concepts.length ?? 0,
-      tierFor(input.currentLevel, "some-basics", "intermediate")
-    ),
-    1: skipCount(
-      levels.find((l) => l.index === 1)?.concepts.length ?? 0,
-      tierFor(input.pythonLevel, "basic", "comfortable")
-    ),
-    2: skipCount(
-      levels.find((l) => l.index === 2)?.concepts.length ?? 0,
-      tierFor(input.mathLevel, "basic", "comfortable")
-    ),
+  const skipTier: Record<number, 0 | 1 | 2> = {
+    [COMPUTER_FUNDAMENTALS]: tierFor(input.currentLevel, "some-basics", "intermediate"),
+    [PYTHON]: tierFor(input.pythonLevel, "basic", "comfortable"),
+    [MATH]: tierFor(input.mathLevel, "basic", "comfortable"),
   };
 
   const steps: RoadmapStep[] = [];
@@ -91,11 +77,11 @@ export function generateRoadmap({
   for (const level of [...levels].sort((a, b) => a.index - b.index)) {
     if (!relevant.has(level.index)) continue;
 
-    const skip = selfAssessedSkip[level.index] ?? 0;
+    const skip = skipCount(level.concepts.length, skipTier[level.index] ?? 0);
     const concepts = [...level.concepts]
       .sort((a, b) => a.order - b.order)
-      .filter((c) => !completedConceptIds.has(c.id))
-      .filter((c) => c.order >= skip);
+      .slice(skip)
+      .filter((c) => !completedConceptIds.has(c.id));
 
     concepts.forEach((concept, i) => {
       steps.push({
@@ -107,7 +93,7 @@ export function generateRoadmap({
         levelTitle: level.title,
         levelTheme: level.colorTheme,
         estimatedMinutes: concept.estimatedMinutes,
-        why: LEVEL_WHY[level.index] ?? "Part of your path toward this goal.",
+        why: level.description,
         checkpoint: i === concepts.length - 1,
       });
     });

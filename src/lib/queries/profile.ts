@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 
 export async function getProfileData(userId: string) {
-  const [user, stats, completedConcepts, skillTestAttempts, arenaStats, projects] = await Promise.all([
+  const [user, stats, completedConcepts, skillTestAttempts, arenaStats, projects, badges] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId } }),
     prisma.userStats.findUnique({ where: { userId } }),
     prisma.userConceptProgress.findMany({
@@ -21,6 +21,11 @@ export async function getProfileData(userId: string) {
       include: { project: true },
       orderBy: { startedAt: "desc" },
     }),
+    prisma.userLevelCompletion.findMany({
+      where: { userId },
+      include: { level: true },
+      orderBy: { earnedAt: "asc" },
+    }),
   ]);
 
   const arenaSolved = new Set(arenaStats.filter((a) => a.correct).map((a) => a.challengeId)).size;
@@ -38,5 +43,6 @@ export async function getProfileData(userId: string) {
       accuracy: arenaAttemptsCount > 0 ? Math.round((arenaCorrectCount / arenaAttemptsCount) * 100) : 0,
     },
     projects,
+    badges,
   };
 }

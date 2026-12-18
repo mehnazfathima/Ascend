@@ -44,6 +44,14 @@ via helpers in `src/lib/content-types.ts`. This keeps the schema portable —
 switching `DATABASE_URL` to a Postgres connection string is the only change
 needed to move off SQLite.
 
+The course outline (21 modules, their sections and lesson order) lives in
+`prisma/curriculum.ts`. Topics without lesson text are saved as unpublished
+concepts and listed as "Coming soon" on `/learn`. Run
+`npx tsx prisma/seed.ts` after changing it. The project guides it links to are in
+`prisma/course-projects.ts`; run `npx tsx prisma/seed-projects.ts` after changing
+those. Practice questions for the older lessons are in
+`prisma/lessons/extra-questions.txt`.
+
 ## Project structure
 
 ```

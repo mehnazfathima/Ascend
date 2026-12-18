@@ -33,7 +33,7 @@ export default async function AdminConceptsPage() {
         {levels.map((level) => (
           <div key={level.id}>
             <h2 className="mb-3 font-heading text-sm font-semibold text-muted-foreground">
-              Level {level.index} · {level.title}
+              Module {level.index} · {level.title}
             </h2>
             <div className="divide-y divide-border rounded-xl border border-border">
               {level.concepts.map((concept) => (

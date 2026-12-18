@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import type { ProjectDifficulty } from "@/lib/constants";
 
 export async function getProjectTemplates(filter: { domain?: string; difficulty?: ProjectDifficulty }) {
-  return prisma.projectTemplate.findMany({
+  const projects = await prisma.projectTemplate.findMany({
     where: {
       ...(filter.domain ? { domain: filter.domain } : {}),
       ...(filter.difficulty ? { difficulty: filter.difficulty } : {}),
@@ -10,6 +10,9 @@ export async function getProjectTemplates(filter: { domain?: string; difficulty?
     orderBy: { title: "asc" },
     include: { career: true },
   });
+  // Easiest first; the sort keeps the title order within each level.
+  const rank = (p: { difficulty: string }) => DIFFICULTY_ORDER.indexOf(p.difficulty as ProjectDifficulty);
+  return projects.sort((a, b) => rank(a) - rank(b));
 }
 
 export async function getProjectBySlug(slug: string) {
